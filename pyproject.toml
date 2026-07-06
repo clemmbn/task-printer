@@ -9,3 +9,6 @@ dependencies = [
     "pillow>=12.2.0",
     "python-escpos>=3.1",
 ]
+
+[project.scripts]
+task-printer = "task_printer.main:main"
