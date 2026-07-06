@@ -4,3 +4,4 @@ __pycache__/
 test_task_ticket.png
 .claude
 context
+.DS_Store
