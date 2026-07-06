@@ -12,3 +12,7 @@ dependencies = [
 
 [project.scripts]
 task-printer = "task_printer.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

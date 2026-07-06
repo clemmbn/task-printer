@@ -12,7 +12,7 @@ from escpos.exceptions import Error as EscposError
 from escpos.printer import Usb
 from flask import Flask, jsonify, request
 
-from task_ticket import create_task_ticket_image_sync
+from task_printer.task_ticket import create_task_ticket_image_sync
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -131,6 +131,11 @@ def health_check():
     return jsonify({"status": "healthy", "service": "task-printer", "printer": printer_status}), 200
 
 
-if __name__ == "__main__":
+def main():
+    """Entry point for the `task-printer` console script."""
     debug = os.environ.get("FLASK_DEBUG", "false").lower() == "true"
     app.run(debug=debug, host="0.0.0.0", port=5000)
+
+
+if __name__ == "__main__":
+    main()
